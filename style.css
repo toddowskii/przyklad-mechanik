@@ -1,0 +1,443 @@
+/* Import czcionki */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500&display=swap');
+
+/* Zmienne kolorystyczne */
+:root {
+    --color-dark-bg: #1a1a1a;       /* Najciemniejsze tło (stopka, tło sekcji) */
+    --color-dark-section: #2c2c2c;  /* Tło dla kart, formularzy */
+    --color-light-text: #f0f0f0;    /* Główny kolor tekstu */
+    --color-primary: #ff6600;       /* Pomarańczowy akcent */
+    --color-primary-hover: #e65c00; /* Ciemniejszy pomarańczowy */
+    --color-stars: #f39c12;         /* Kolor gwiazdek (złoty) */
+    --color-border: #444;           /* Kolor obramowań */
+}
+
+/* ---------------- */
+/* Global     */
+/* ---------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Płynne przewijanie */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-dark-bg);
+    color: var(--color-light-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+}
+
+/* Ozdobne podkreślenie nagłówków */
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-primary);
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Tła sekcji */
+.section-dark {
+    padding: 60px 0;
+    background-color: var(--color-dark-bg);
+}
+.section-light {
+    padding: 60px 0;
+    background-color: var(--color-dark-section);
+}
+
+/* ---------------- */
+/* Przyciski   */
+/* ---------------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    border: none;
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+.btn-secondary:hover {
+    background-color: #fff;
+    color: var(--color-dark-bg);
+}
+
+.btn-primary-nav {
+    background-color: var(--color-primary);
+    color: #fff;
+    padding: 8px 16px;
+}
+.btn-primary-nav:hover {
+    background-color: var(--color-primary-hover);
+    color: #fff;
+}
+
+
+/* ---------------- */
+/* Nawigacja    */
+/* ---------------- */
+
+.navbar {
+    background-color: rgba(26, 26, 26, 0.9);
+    color: #fff;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+.logo span {
+    color: var(--color-primary);
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav li {
+    margin-left: 20px;
+}
+
+.navbar nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navbar nav a:not(.btn):hover {
+    color: var(--color-primary);
+}
+
+/* ---------------- */
+/* Hero Section  */
+/* ---------------- */
+
+#hero {
+    height: 100vh;
+    background-image: url('https://via.placeholder.com/1920x1080.png?text=Zdjęcie+Warsztatu'); /* Zmień na prawdziwe zdjęcie */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Przyciemnienie tła */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* ---------------- */
+/* O nas       */
+/* ---------------- */
+
+.section-lead {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    color: #ccc;
+}
+
+/* ---------------- */
+/* Usługi      */
+/* ---------------- */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.service-item {
+    background-color: var(--color-dark-bg);
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-primary); /* Pomarańczowy akcent */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.service-item h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+/* ---------------- */
+/* Galeria     */
+/* ---------------- */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.3s ease, opacity 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+/* ---------------- */
+/* Opinie      */
+/* ---------------- */
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    background-color: var(--color-dark-bg);
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 4px solid var(--color-primary);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.review-header strong {
+    color: #fff;
+}
+
+.stars {
+    color: var(--color-stars);
+    font-size: 1.2rem;
+}
+
+.review-card p {
+    font-style: italic;
+    color: #ccc;
+    margin-bottom: 0;
+}
+
+/* ---------------- */
+/* Kontakt     */
+/* ---------------- */
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Dwie kolumny */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.contact-info h3, .contact-form h3 {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Formularz */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 5px var(--color-primary);
+}
+
+.contact-form button {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+#form-status {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Mapa */
+.map-container iframe {
+    border-radius: 8px;
+    filter: invert(90%) hue-rotate(180deg) brightness(0.7) contrast(1.2); /* Stylizacja mapy na ciemno */
+}
+
+/* ---------------- */
+/* Stopka      */
+/* ---------------- */
+
+footer {
+    padding: 30px 0;
+    text-align: center;
+    background-color: #111;
+    border-top: 1px solid var(--color-border);
+}
+
+/* ---------------- */
+/* Responsywność  */
+/* ---------------- */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+
+    /* Ukrycie menu na rzecz ikony hamburgera (niezaimplementowane w tym MVP) */
+    .navbar nav {
+        display: none; 
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr; /* Kolumny pod sobą */
+    }
+}
